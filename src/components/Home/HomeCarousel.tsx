@@ -1,67 +1,54 @@
-import React, { useEffect, useState } from "react";
-
+import type { CarouselMovieType } from "../../utils/constant";
 import { FiThumbsUp } from "react-icons/fi";
-import axios from "axios";
 import { imagePath } from "../../utils/constant";
-import { baseApi } from "../../api/axiosInstance";
+import { Link } from "react-router-dom";
 
-function HomeCarousel() {
-  interface CarouselMovies {
-    backdrop_path: string;
-    poster_path: string;
-    title: string;
-    overview: string;
-    vote_count: number;
-  }
+interface HomeCarouselProps {
+  movies: CarouselMovieType[];
+}
 
-  const [carouselMovies, setCarouselMovies] = useState<CarouselMovies[]>([]);
-
-  const fetchUpcoming = async () => {
-    try {
-      const response = await baseApi.get(
-        "/3/movie/upcoming?language=en-US&page=1"
-      );
-
-      console.log(response.data.results);
-      setCarouselMovies(response.data.results);
-    } catch (err) {
-      console.log("fetch upcoming movies error", err);
-    }
-  };
-
-  useEffect(() => {
-    fetchUpcoming();
-  }, []);
-
+function HomeCarousel({ movies }: HomeCarouselProps) {
   return (
-    <div className="relative">
-      <div className="relative w-[900px]">
-        {/* <div className="block  bg-red-300 aspect-[7/4]"></div> */}
-        <img
-          src={imagePath + carouselMovies[0]?.backdrop_path}
-          className="w-full aspect-[7/4]"
-          alt=""
-        />
-        <div className="absolute bottom-0 h-44 w-full _carouselGradient"></div>
-      </div>
-      <div className="absolute bottom-0 flex items-end gap-4 px-4">
-        {/* <div className="block bg-blue-400 w-[160px] aspect-[4/5]"> </div> */}
-        <img
-          src={imagePath + carouselMovies[0]?.poster_path}
-          className="w-[160px] aspect-[4/5]"
-          alt=""
-        />
-        <div className="flex flex-col gap-1">
-          <h1 className="text-4xl text-white">{carouselMovies[0]?.title}</h1>
-          <h2 className="w-[600px] text-xl text-zinc-400 line-clamp-3">
-            {carouselMovies[0]?.overview}
-          </h2>
-          <div className="flex items-center gap-1 text-zinc-400 text-xl">
-            <FiThumbsUp />
-            <h3 className="text-lg">{carouselMovies[0]?.vote_count}</h3>
+    <div className="carousel-inner h-full">
+      {movies.map((movie, index) => (
+        <Link key={index} to={`/details/${movie.id}`}>
+          <div
+            key={index}
+            className={`carousel-item ${index == 0 ? "active" : ""} h-full`}
+          >
+            <div className="relative h-full">
+              <img
+                src={imagePath + movie?.backdrop_path}
+                className="w-full h-full min-h-[300px] object-cover aspect-[7/4]"
+                alt=""
+              />
+              <div
+                className={`absolute w-full h-full top-0 left-0 bg-black opacity-10 hover:opacity-20 `}
+              ></div>
+              <div className="absolute bottom-0 h-44 w-full _carouselGradient"></div>
+            </div>
+            <div className="absolute bottom-0 md:flex items-end gap-4 px-4">
+              <img
+                src={imagePath + movie?.poster_path}
+                className="md:w-[160px] w-[120px] aspect-[4/6]"
+                alt=""
+              />
+              <div className="flex flex-col gap-2">
+                <h1 className="lg:text-4xl md:text-3xl sm:text-2xl text-xl text-white">
+                  {movie?.title}
+                </h1>
+                <h2 className="w-[95%] lg:text-xl md:text-lg text-base text-zinc-400 line-clamp-3">
+                  {movie?.overview}
+                </h2>
+                <div className="flex items-center gap-1 text-zinc-400 lg:text-lg md:text-base text-sm">
+                  <FiThumbsUp />
+                  <h3>{movie?.vote_count}</h3>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        </Link>
+      ))}
     </div>
   );
 }
