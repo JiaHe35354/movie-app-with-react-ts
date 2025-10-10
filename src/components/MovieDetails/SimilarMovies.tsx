@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { baseApi } from "../../api/axiosInstance";
 import type { MovieCardType } from "../../utils/constant";
 import MovieList from "../Home/MovieList";
-import LoadMoreBtn from "../Button/loadMoreBtn";
+import LoadMoreBtn from "../Button/LoadMoreBtn";
 
 function SimilarMovies({ movieId }: { movieId: string }) {
   const [movies, setMovies] = useState<MovieCardType[]>([]);

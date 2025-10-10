@@ -89,7 +89,7 @@ function Navbar() {
                 <div className="py-3 pl-5">
                   <div className="flex flex-col gap-2 h-fit max-h-[380px] overflow-y-auto">
                     {searchedList.length > 0 &&
-                      searchedList.map((item, index) => (
+                      searchedList.map((_, index) => (
                         <CarouselMiniCard
                           movies={searchedList}
                           index={index}

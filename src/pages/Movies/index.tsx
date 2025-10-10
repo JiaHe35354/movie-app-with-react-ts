@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { category, type MovieCardType } from "../../utils/constant";
 import { baseApi } from "../../api/axiosInstance";
 import MovieList from "../../components/Home/MovieList";
-import LoadMoreBtn from "../../components/Button/loadMoreBtn";
+import LoadMoreBtn from "../../components/Button/LoadMoreBtn";
 
 interface pageType {
   [key: string]: number;

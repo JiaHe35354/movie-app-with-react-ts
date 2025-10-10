@@ -1,5 +1,3 @@
-import React from "react";
-
 function CarouselMiniCardSkeleton() {
   return (
     <div className="col-xl-12 col">

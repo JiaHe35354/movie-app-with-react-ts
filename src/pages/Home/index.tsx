@@ -3,7 +3,7 @@ import HomeSlider from "../../components/Home/HomeSlider";
 import { baseApi } from "../../api/axiosInstance";
 import type { MovieCardType } from "../../utils/constant";
 import MovieList from "../../components/Home/MovieList";
-import LoadMoreBtn from "../../components/Button/loadMoreBtn";
+import LoadMoreBtn from "../../components/Button/LoadMoreBtn";
 
 function Home() {
   const [movies, setMovies] = useState<MovieCardType[]>([]);

@@ -20,7 +20,7 @@ function MovieList({ movies, title }: MovieListProps) {
           ? movies.map((movie, index) => (
               <MovieCard key={index} movieData={movie} />
             ))
-          : [...Array(12)].map((item, i) => <MovieCardSkeleton key={i} />)}
+          : [...Array(12)].map((_, i) => <MovieCardSkeleton key={i} />)}
       </div>
     </div>
   );
